@@ -1,0 +1,28 @@
+[package]
+name = "gear-wasm-instrument"
+description = "Wasm instrument library for Gear programs"
+documentation = "https://docs.rs/gear-wasm-instrument"
+keywords = ["gear", "wasm"]
+categories = ["wasm"]
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+
+[dependencies]
+gwasm-instrument = { workspace = true, features = ["sign_ext"] }
+derive_more.workspace = true
+enum-iterator.workspace = true
+
+[dev-dependencies]
+wasmparser.workspace = true
+wat.workspace = true
+
+[features]
+default = ["std"]
+std = [
+    "gwasm-instrument/std",
+    "wasmparser/std",
+]

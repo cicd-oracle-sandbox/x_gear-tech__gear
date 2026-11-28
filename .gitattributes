@@ -1,0 +1,10 @@
+* text eol=lf
+
+*.png binary
+*.jpg binary
+*.wasm binary
+
+**/Cargo.lock linguist-generated
+**/package-lock.json linguist-generated
+**/weights.rs linguist-generated
+**/src/weights/** linguist-generated

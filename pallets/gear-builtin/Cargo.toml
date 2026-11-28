@@ -1,0 +1,96 @@
+[package]
+name = "pallet-gear-builtin"
+description = "Builtin runtime actor providing runtime-related logic to program actors"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+readme = "README.md"
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]
+
+[dependencies]
+parity-scale-codec = { workspace = true, features = ["derive"] }
+scale-info = { workspace = true, features = ["derive", "serde"] }
+primitive-types = { workspace = true, features = ["scale-info"] }
+log.workspace = true
+derive_more.workspace = true
+impl-trait-for-tuples.workspace = true
+ark-serialize = { workspace = true, features = ["derive"] }
+ark-scale = { workspace = true, features = ["hazmat"] }
+ark-bls12-381 = { workspace = true, features = ["curve"], optional = true }
+ark-ec = { workspace = true, optional = true }
+ark-ff = { workspace = true, optional = true }
+ark-std = { workspace = true, optional = true }
+
+core-processor.workspace = true
+gbuiltin-bls381.workspace = true
+gear-core.workspace = true
+gear-core-errors.workspace = true
+gear-runtime-interface.workspace = true
+frame-support.workspace = true
+frame-system.workspace = true
+frame-benchmarking = { workspace = true, optional = true }
+sp-crypto-ec-utils = { workspace = true, features = ["bls12-381"] }
+sp-std.workspace = true
+sp-runtime = { workspace = true, features = ["serde"] }
+pallet-gear.workspace = true
+
+[dev-dependencies]
+common = { workspace = true, features = ["std"] }
+demo-waiting-proxy.workspace = true
+sp-core = { workspace = true, features = ["std"] }
+sp-externalities = { workspace = true, features = ["std"] }
+sp-io = { workspace = true, features = ["std"] }
+pallet-authorship = { workspace = true, features = ["std"] }
+pallet-balances = { workspace = true, features = ["std"] }
+pallet-timestamp = { workspace = true, features = ["std"] }
+pallet-gear-bank = { workspace = true, features = ["std"] }
+pallet-gear-gas = { workspace = true, features = ["std"] }
+pallet-gear-messenger = { workspace = true, features = ["std"] }
+pallet-gear-program = { workspace = true, features = ["std"] }
+pallet-gear-scheduler = { workspace = true, features = ["std"] }
+frame-executive = { workspace = true, features = ["std"] }
+frame-support-test = { workspace = true, features = ["std"] }
+env_logger.workspace = true
+hex-literal.workspace = true
+ark-bls12-381.workspace = true
+ark-ec.workspace = true
+ark-ff.workspace = true
+ark-std.workspace = true
+sha2 = { workspace = true, features = ["std"] }
+
+[features]
+default = ["std"]
+std = [
+	"frame-benchmarking?/std",
+	"frame-support/std",
+	"frame-system/std",
+	"gear-core/std",
+	"gear-runtime-interface/std",
+	"pallet-gear/std",
+	"parity-scale-codec/std",
+	"scale-info/std",
+	"sp-crypto-ec-utils/std",
+	"sp-runtime/std",
+	"sp-std/std",
+	"ark-serialize/std",
+	"ark-scale/std",
+	"ark-bls12-381?/std",
+	"ark-ec?/std",
+	"ark-ff?/std",
+	"ark-std?/std",
+]
+runtime-benchmarks = [
+	"frame-benchmarking/runtime-benchmarks",
+	"frame-support/runtime-benchmarks",
+	"frame-system/runtime-benchmarks",
+	"ark-bls12-381",
+	"ark-ec",
+	"ark-ff",
+	"ark-std",
+]
+try-runtime = ["frame-support/try-runtime"]

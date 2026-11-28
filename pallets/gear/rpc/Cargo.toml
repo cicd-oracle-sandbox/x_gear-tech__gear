@@ -1,0 +1,24 @@
+[package]
+name = "pallet-gear-rpc"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+homepage.workspace = true
+repository.workspace = true
+
+[dependencies]
+jsonrpsee = { workspace = true, features = ["server", "macros"] }
+
+# Substrate packages
+sp-api.workspace = true
+sp-blockchain.workspace = true
+sp-core.workspace = true
+sp-rpc.workspace = true
+sp-runtime.workspace = true
+
+# Local packages
+gear-core = { workspace = true, features = ["std"] }
+gear-core-errors = { workspace = true, features = ["codec"] }
+gear-common.workspace = true
+pallet-gear-rpc-runtime-api.workspace = true
